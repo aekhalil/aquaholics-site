@@ -54,6 +54,7 @@ export const unsubscribeLimiter = makeLimiter(10, '10 m', 'rl:unsub')
 export const shopAccessLimiter = makeLimiter(10, '5 m', 'rl:shop')
 export const reserveLimiter = makeLimiter(5, '10 m', 'rl:reserve')
 export const stripeCheckoutLimiter = makeLimiter(10, '10 m', 'rl:stripe')
+export const trackLimiter = makeLimiter(30, '1 h', 'rl:track')
 
 export function getClientIp(req: NextRequest): string {
   // Vercel always sets x-forwarded-for; we take the first hop (the real
