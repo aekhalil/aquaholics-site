@@ -10,6 +10,7 @@ import { ExitIntentPopup } from '@/components/layout/ExitIntentPopup'
 import { Toaster } from '@/components/ui/toaster'
 import { Analytics } from '@vercel/analytics/next'
 import { ServiceWorkerRegister } from '@/components/layout/ServiceWorkerRegister'
+import { ScanTracker } from '@/components/ScanTracker'
 
 // Geist is Next.js 15+ only — Inter is the closest clean sans-serif for Next.js 14
 const inter = Inter({
@@ -203,6 +204,7 @@ export default function RootLayout({
         <WhatsAppButton />
         <ExitIntentPopup />
         <Toaster />
+        <ScanTracker />
         <Analytics />
         <ServiceWorkerRegister />
       </body>

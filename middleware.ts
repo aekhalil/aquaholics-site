@@ -42,6 +42,31 @@ function redirectToGate(req: NextRequest, pathname: string, search: string) {
 export async function middleware(req: NextRequest) {
   const { pathname, search } = req.nextUrl
 
+  // ── /dashboard → HTTP Basic Auth (DASHBOARD_USER / DASHBOARD_PASSWORD) ──
+  // Fails closed: with no password configured, the dashboard is unreachable.
+  if (pathname.startsWith('/dashboard')) {
+    const expectedUser = process.env.DASHBOARD_USER || 'nick'
+    const expectedPass = process.env.DASHBOARD_PASSWORD || ''
+    const header = req.headers.get('authorization') || ''
+
+    let ok = false
+    if (expectedPass && header.startsWith('Basic ')) {
+      try {
+        const [user, pass] = atob(header.slice(6)).split(':')
+        ok = timingSafeEqual(user ?? '', expectedUser) && timingSafeEqual(pass ?? '', expectedPass)
+      } catch {
+        ok = false
+      }
+    }
+    if (!ok) {
+      return new NextResponse('Authentication required.', {
+        status: 401,
+        headers: { 'WWW-Authenticate': 'Basic realm="Aquaholic Dashboard"' },
+      })
+    }
+    return NextResponse.next()
+  }
+
   if (!pathname.startsWith('/shop')) {
     return NextResponse.next()
   }
@@ -63,5 +88,5 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/shop', '/shop/:path*'],
+  matcher: ['/shop', '/shop/:path*', '/dashboard', '/dashboard/:path*'],
 }
