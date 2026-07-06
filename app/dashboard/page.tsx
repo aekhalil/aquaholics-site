@@ -57,9 +57,14 @@ export default async function DashboardPage() {
   const rows = await getScans(30)
   const total = rows.length
 
-  // Per-channel breakdown (channel x intent)
+  // Per-channel breakdown (channel x intent). Seed every planned channel at
+  // zero so the whole plan is visible before its first scan; real scans
+  // overlay the seeds, and unknown sources still get their own rows.
   type ChannelRow = { channel: string; site: number; quote: number; total: number }
   const byChannel = new Map<string, ChannelRow>()
+  for (const label of Object.values(CHANNEL_LABELS)) {
+    byChannel.set(label, { channel: label, site: 0, quote: 0, total: 0 })
+  }
   let siteTotal = 0
   let quoteTotal = 0
   for (const r of rows) {
@@ -76,6 +81,7 @@ export default async function DashboardPage() {
     row.total++
     byChannel.set(ch, row)
   }
+  // Active channels first by volume; zero-scan channels keep plan order below.
   const channels = Array.from(byChannel.values()).sort((a, b) => b.total - a.total)
 
   // 30-day stacked chart (site vs quote page, all channels combined)
