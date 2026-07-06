@@ -6,29 +6,11 @@ import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-
-interface GalleryProject {
-  _id: string
-  title: string
-  slug: { current: string }
-  category: string
-  location: string
-  tankSize?: string
-  coverImage?: { asset: { url: string; metadata?: { lqip?: string } } }
-}
+import { PORTFOLIO_PROJECTS, type PortfolioProject } from '@/lib/portfolio'
 
 interface BeforeAfterGalleryProps {
-  projects: GalleryProject[]
+  projects: PortfolioProject[]
 }
-
-const PLACEHOLDER_PROJECTS: GalleryProject[] = [
-  { _id: '1', title: '200g Mixed Reef — West Palm Beach', slug: { current: '200g-mixed-reef-wpb' }, category: 'saltwater', location: 'West Palm Beach', tankSize: '200 gallons' },
-  { _id: '2', title: 'Office Reef Wall — Palm Beach Gardens', slug: { current: 'office-reef-wall-pbg' }, category: 'commercial', location: 'Palm Beach Gardens', tankSize: '450 gallons' },
-  { _id: '3', title: 'Freshwater Planted Scape — Boca Raton', slug: { current: 'freshwater-planted-boca' }, category: 'freshwater', location: 'Boca Raton', tankSize: '90 gallons' },
-  { _id: '4', title: 'SPS Dominant Reef — Jupiter', slug: { current: 'sps-reef-jupiter' }, category: 'saltwater', location: 'Jupiter', tankSize: '150 gallons' },
-  { _id: '5', title: 'Lobby Jellyfish Display — WPB Hotel', slug: { current: 'lobby-jellyfish-hotel' }, category: 'commercial', location: 'West Palm Beach', tankSize: '120 gallons' },
-  { _id: '6', title: 'Peninsula Tank — Wellington Estate', slug: { current: 'peninsula-tank-wellington' }, category: 'saltwater', location: 'Wellington', tankSize: '300 gallons' },
-]
 
 const CATEGORY_LABELS: Record<string, string> = {
   saltwater: 'Saltwater Reef',
@@ -45,7 +27,7 @@ const CATEGORY_COLORS: Record<string, string> = {
 }
 
 export function BeforeAfterGallery({ projects }: BeforeAfterGalleryProps) {
-  const display = projects.length > 0 ? projects : PLACEHOLDER_PROJECTS
+  const display = projects.length > 0 ? projects : PORTFOLIO_PROJECTS
 
   return (
     <section className="py-24 bg-gray-50" aria-labelledby="gallery-heading">
@@ -89,13 +71,13 @@ export function BeforeAfterGallery({ projects }: BeforeAfterGalleryProps) {
               transition={{ delay: i * 0.08 }}
             >
               <Link
-                href={`/gallery/${project.slug.current}`}
+                href="/gallery"
                 className="group block relative aspect-[4/3] rounded-2xl overflow-hidden bg-navy-400/20 shadow-sm hover:shadow-xl transition-all duration-300"
               >
                 {project.coverImage ? (
                   <Image
                     src={project.coverImage.asset.url}
-                    alt={project.title}
+                    alt={project.alt ?? project.title}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

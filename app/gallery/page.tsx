@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { client } from '@/lib/sanity/client'
 import { ALL_GALLERY_QUERY } from '@/lib/sanity/queries'
+import { PORTFOLIO_PROJECTS, type PortfolioProject } from '@/lib/portfolio'
 
 export const revalidate = 300
 
@@ -16,15 +17,6 @@ async function getProjects() {
   try { return await client.fetch(ALL_GALLERY_QUERY) } catch { return [] }
 }
 
-const PLACEHOLDER = [
-  { _id: '1', title: '200g Mixed Reef — West Palm Beach', slug: { current: 'reef-wpb' }, category: 'saltwater', location: 'West Palm Beach', tankSize: '200 gallons', coverImage: null },
-  { _id: '2', title: 'Office Reef Wall — Palm Beach Gardens', slug: { current: 'office-pbg' }, category: 'commercial', location: 'Palm Beach Gardens', tankSize: '450 gallons', coverImage: null },
-  { _id: '3', title: 'Planted Scape — Boca Raton', slug: { current: 'planted-boca' }, category: 'freshwater', location: 'Boca Raton', tankSize: '90 gallons', coverImage: null },
-  { _id: '4', title: 'SPS Reef — Jupiter', slug: { current: 'sps-jupiter' }, category: 'saltwater', location: 'Jupiter', tankSize: '150 gallons', coverImage: null },
-  { _id: '5', title: 'Lobby Jellyfish — WPB Hotel', slug: { current: 'jellyfish-hotel' }, category: 'commercial', location: 'West Palm Beach', tankSize: '120 gallons', coverImage: null },
-  { _id: '6', title: 'Peninsula Reef — Wellington Estate', slug: { current: 'peninsula-wellington' }, category: 'saltwater', location: 'Wellington', tankSize: '300 gallons', coverImage: null },
-]
-
 const CAT_COLORS: Record<string, string> = {
   saltwater: 'bg-blue-100 text-blue-700',
   freshwater: 'bg-emerald-100 text-emerald-700',
@@ -33,7 +25,7 @@ const CAT_COLORS: Record<string, string> = {
 
 export default async function GalleryPage() {
   const projects = await getProjects()
-  const display = projects.length > 0 ? projects : PLACEHOLDER
+  const display: PortfolioProject[] = projects.length > 0 ? projects : PORTFOLIO_PROJECTS
 
   return (
     <main className="min-h-screen pt-24 pb-20">
@@ -45,15 +37,15 @@ export default async function GalleryPage() {
           </p>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {display.map((project: typeof PLACEHOLDER[0]) => (
+          {display.map((project) => (
             <div
               key={project._id}
               className="group relative aspect-[4/3] rounded-3xl overflow-hidden bg-navy/20 shadow-sm hover:shadow-xl transition-all duration-300"
             >
               {project.coverImage ? (
                 <Image
-                  src={(project.coverImage as { asset: { url: string } }).asset.url}
-                  alt={project.title}
+                  src={project.coverImage.asset.url}
+                  alt={project.alt ?? project.title}
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

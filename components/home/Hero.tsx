@@ -142,7 +142,7 @@ export function Hero() {
             <div className="relative rounded-3xl overflow-hidden aspect-[4/5] border border-aqua/20 shadow-2xl shadow-aqua/10">
               <Image
                 src={siteImages.hero}
-                alt="Stunning custom saltwater reef aquarium by Aquaholic"
+                alt="Custom reef aquarium built into a home bar by Aquaholic Aquarium Services in Palm Beach County"
                 fill
                 className="object-cover"
                 priority

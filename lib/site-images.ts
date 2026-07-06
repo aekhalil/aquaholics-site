@@ -1,28 +1,38 @@
 /**
- * Single source of truth for demo/placeholder imagery.
+ * Single source of truth for site imagery.
  *
- * All photos live locally under Public/Images/demo/ and are sourced from
- * Wikipedia Commons (CC-licensed, species-labeled). Every path below is
- * unique to one surface — no photo is reused across hero / learn / shop /
- * brands. The one intentional overlap is the mandarin dragonet photo, which
- * appears in both the shop product and the learn article about that species
- * (because it IS that species).
+ * Hero, learn articles, and the gallery (lib/portfolio.ts) use Nick's real
+ * install/reef photos under Public/Images/portfolio/. The shop keeps its
+ * species-specific photos and the brand cards keep manufacturer product shots
+ * under Public/Images/demo/ — those are legitimate product imagery with no
+ * portfolio equivalent. The mandarin dragonet photo intentionally appears in
+ * both the shop product and the learn article about that species (because it
+ * IS that species).
  */
 
 const DEMO = '/Images/demo'
+const PORTFOLIO = '/Images/portfolio'
+
+// TODO(portfolio): 3 photos from the shoot brief were never exported into
+// "Photo Album/" and are still missing from public/Images/portfolio/:
+//   - install-living-room-white-cabinet.jpg  → the designated homepage hero;
+//     when it lands, point `hero` below at it (one-line change)
+//   - install-acrylic-schooling-fish.jpg     → secondary hero / "Our Work" banner
+//   - coral-closeup-branded.jpg              → branded coral macro (gallery/about)
 
 export const siteImages = {
   // ── Homepage hero ───────────────────────────────────────────────────────────
-  hero: `${DEMO}/goldfish.jpg`,
+  // Stand-in until install-living-room-white-cabinet.jpg is exported (see TODO).
+  hero: `${PORTFOLIO}/install-bar-reef-barstools.jpg`,
 
   // ── Blog / Learn articles ───────────────────────────────────────────────────
   learn: {
-    'cycle-saltwater-tank': `${DEMO}/44gal-saltwater.jpg`,
-    'beginner-corals': `${DEMO}/aquascape.jpg`,
-    'water-parameters-guide': `${DEMO}/refugium.jpg`,
+    'cycle-saltwater-tank': `${PORTFOLIO}/install-red-sea-pendant-lights.jpg`,
+    'beginner-corals': `${PORTFOLIO}/coral-closeup-blastomussa-orange.jpg`,
+    'water-parameters-guide': `${PORTFOLIO}/reef-mixed-acropora-colorful.jpg`,
     'mandarin-dragonet-care': `${DEMO}/mandarin-dragonet.jpg`,
-    'reef-tank-problems': `${DEMO}/live-rock.jpg`,
-    'best-reef-led-2024': `${DEMO}/2ft-aquarium.jpg`,
+    'reef-tank-problems': `${PORTFOLIO}/install-colorful-reef-fish.jpg`,
+    'best-reef-led-2024': `${PORTFOLIO}/install-green-orange-reef-blue.jpg`,
   },
 
   // ── Shop products (species-specific photos) ────────────────────────────────
