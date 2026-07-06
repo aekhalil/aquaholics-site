@@ -21,10 +21,18 @@ const dayKey = (d: Date) => d.toISOString().slice(0, 10)
 // nothing is ever silently dropped.
 const CHANNEL_LABELS: Record<string, string> = {
   truck: 'Truck Wrap',
+  van: 'Van Sign',
   card: 'Business Card',
   flyer: 'Flyer',
   yardsign: 'Yard Sign',
+  banditsign: 'Bandit Sign',
   sticker: 'Tank Sticker',
+  magnet: 'Fridge Magnet',
+  doorhanger: 'Door Hanger',
+  referral: 'Referral Card',
+  mailer: 'Mailer',
+  event: 'Event / Reef Club',
+  shirt: 'Apparel',
 }
 
 function channelOf(source: string | null): string {
