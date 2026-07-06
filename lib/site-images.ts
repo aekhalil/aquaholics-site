@@ -13,6 +13,13 @@
 const DEMO = '/Images/demo'
 const PORTFOLIO = '/Images/portfolio'
 
+// TODO(portfolio): 3 photos from the shoot brief were never exported into
+// "Photo Album/" and are still missing from public/Images/portfolio/:
+//   - install-living-room-white-cabinet.jpg  → the designated homepage hero;
+//     when it lands, add it here and point `siteImages.hero` at it
+//   - install-acrylic-schooling-fish.jpg     → secondary hero / "Our Work" banner
+//   - coral-closeup-branded.jpg              → branded coral macro (gallery/about)
+
 export const portfolioPhotos = {
   barReefBarstools: {
     src: `${PORTFOLIO}/install-bar-reef-barstools.jpg`,
@@ -72,22 +79,21 @@ export type PortfolioPhotoKey = keyof typeof portfolioPhotos
 
 export const siteImages = {
   // ── Homepage hero ───────────────────────────────────────────────────────────
-  // Original hero — colorful tropical fish on a dark background (restored by
-  // user request). Portfolio install photos appear throughout the rest of the
-  // homepage (BeforeAfterGallery, CommercialSection) and on services pages.
-  hero: {
-    src: `${DEMO}/goldfish.jpg`,
-    alt: 'Colorful saltwater tropical fish against a dark reef background — Aquaholic Aquarium Services, West Palm Beach',
-  },
+  // Strongest available install shot, standing in until the designated hero
+  // (install-living-room-white-cabinet.jpg — see TODO above) is exported.
+  // Swapping it in later is a one-line change here.
+  hero: portfolioPhotos.barReefBarstools,
 
   // ── Blog / Learn articles ───────────────────────────────────────────────────
+  // Real install/reef photos matched to each topic. The mandarin article keeps
+  // its species photo on purpose — the article is about that exact fish.
   learn: {
-    'cycle-saltwater-tank': `${DEMO}/44gal-saltwater.jpg`,
-    'beginner-corals': `${DEMO}/aquascape.jpg`,
-    'water-parameters-guide': `${DEMO}/refugium.jpg`,
+    'cycle-saltwater-tank': portfolioPhotos.redSeaPendantLights.src,
+    'beginner-corals': portfolioPhotos.coralCloseupBlastomussa.src,
+    'water-parameters-guide': portfolioPhotos.reefMixedAcropora.src,
     'mandarin-dragonet-care': `${DEMO}/mandarin-dragonet.jpg`,
-    'reef-tank-problems': `${DEMO}/live-rock.jpg`,
-    'best-reef-led-2024': `${DEMO}/2ft-aquarium.jpg`,
+    'reef-tank-problems': portfolioPhotos.colorfulReefFish.src,
+    'best-reef-led-2024': portfolioPhotos.greenOrangeReefBlue.src,
   },
 
   // ── Shop products (species-specific photos) ────────────────────────────────
