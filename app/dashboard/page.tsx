@@ -33,6 +33,7 @@ const CHANNEL_LABELS: Record<string, string> = {
   mailer: 'Mailer',
   event: 'Event / Reef Club',
   shirt: 'Apparel',
+  bio: 'Link in Bio',
 }
 
 function channelOf(source: string | null): string {
